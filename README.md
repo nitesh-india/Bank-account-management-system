@@ -1,92 +1,144 @@
-# Employee Payroll Management System
+# Bank Account Management System
 
-## Project Overview
-The Employee Payroll Management System is a menu-driven Java application used to manage employee records and calculate their salaries. It allows users to add, display, search, and update employee information, as well as calculate gross and net salaries.
+A Java-based, console-driven application for managing bank accounts and performing essential banking operations. Built with object-oriented programming principles, the system supports account creation, account management, deposits, withdrawals, and balance inquiries.
 
-## Technologies Used
-- **Programming Language:** Java
-- **Data Structure:** ArrayList
-- **Input Handling:** Scanner
-- **Concepts:** OOP, Encapsulation, Constructors, Methods, Loops, Switch-Case
+## Overview
+
+The **Bank Account Management System** provides a structured way to manage basic banking operations through an interactive command-line interface.
+
+It supports two account types — Savings Account and Current Account — using an abstract parent class and inheritance. Account records are managed in memory using Java's `ArrayList` collection.
 
 ## Features
-1. **Add Employee:** Add a new employee with ID, name, designation, and basic salary.
-2. **Display All Employees:** View the details of all registered employees.
-3. **Search Employee:** Search for an employee using their ID.
-4. **Update Employee:** Modify an employee's name, designation, and basic salary.
-5. **Calculate Payroll:** Calculate and display employee salary details.
-6. **Exit:** Exit the application.
 
-## Payroll Calculation
+- **Account Creation** — Create Savings and Current accounts with validated account details.
+- **Account Information** — Display account number, holder name, account type, and available balance.
+- **Deposit Operations** — Deposit money with amount validation.
+- **Withdrawal Operations** — Withdraw money while checking available balance.
+- **Balance Inquiry** — Retrieve the current balance of an account.
+- **Account Lookup** — Search for accounts using unique account numbers.
+- **Input Validation** — Handle invalid account details and numeric inputs.
+- **Exception Handling** — Manage invalid transactions and insufficient-balance conditions.
+- **Duplicate Prevention** — Reject account numbers that already exist.
 
-The system calculates salary using the following formulas:
+## Technology Stack
 
-- Allowance = Basic Salary × 20%
-- Deduction = Basic Salary × 10%
-- Gross Salary = Basic Salary + Allowance
-- Net Salary = Gross Salary − Deduction
+| Technology | Usage |
+|---|---|
+| Java | Application development |
+| JDK | Compilation and execution |
+| ArrayList | In-memory account storage |
+| Scanner | Console input handling |
+| Java Exception Handling | Error and transaction validation |
 
-### Example
+## OOP Concepts
 
-If the basic salary is ₹20,000:
+The application demonstrates key object-oriented programming principles:
 
-| Component | Amount |
-|---|---:|
-| Basic Salary | ₹20,000 |
-| Allowance (20%) | ₹4,000 |
-| Deduction (10%) | ₹2,000 |
-| Gross Salary | ₹24,000 |
-| Net Salary | ₹22,000 |
-
-## How to Run the Project
-
-### Prerequisites
-- Java Development Kit (JDK) installed.
-- Command Prompt, Terminal, or any Java IDE.
-
-### Compilation
-Open the terminal in the project directory and execute:
-
-```bash
-javac EmployeePayrollSystem.java
-```
-
-### Execution
-
-```bash
-java EmployeePayrollSystem
-```
+- **Encapsulation** — Private account fields with public getter methods.
+- **Abstraction** — Abstract `BankAccount` class defining common account behaviour.
+- **Inheritance** — `SavingsAccount` and `CurrentAccount` extend `BankAccount`.
+- **Polymorphism** — Overridden `getAccountType()` method in account subclasses.
+- **Constructors** — Initialize account objects and reuse parent-class initialization through `super()`.
+- **Exception Handling** — Handle invalid amounts, insufficient balance, and invalid input.
 
 ## Project Structure
 
 ```text
-EmployeePayrollSystem/
+Bank-Account-Management-System/
 │
-├── EmployeePayrollSystem.java
+├── BankAccountManagementSystem.java
 └── README.md
 ```
 
-## Java Concepts Demonstrated
-- Classes and Objects
-- Encapsulation using private variables
-- Constructors
-- ArrayList for storing employee records
-- Methods for salary calculations
-- Searching and updating records
-- Loops and conditional statements
-- Switch-case menu-driven programming
+### Core Classes
 
-## Limitations
-- Employee records are stored in memory using ArrayList.
-- Data is lost when the application terminates.
-- The application does not use a database or file storage.
+| Class | Description |
+|---|---|
+| `BankAccount` | Abstract base class containing common account properties and operations |
+| `SavingsAccount` | Represents a savings account |
+| `CurrentAccount` | Represents a current account |
+| `BankAccountManagementSystem` | Main application class containing the menu and account management logic |
+
+## Getting Started
+
+### Prerequisites
+
+- Java Development Kit (JDK 8 or later)
+- Command Prompt or Terminal
+- Any Java-compatible code editor (optional)
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/nitesh-india/Bank-account-management-system.git
+```
+
+### Navigate to the Project Directory
+
+```bash
+cd Bank-account-management-system
+```
+
+### Compile the Application
+
+```bash
+javac BankAccountManagementSystem.java
+```
+
+### Run the Application
+
+```bash
+java BankAccountManagementSystem
+```
+
+## Application Menu
+
+```text
+================================
+ BANK ACCOUNT MANAGEMENT SYSTEM
+================================
+1. Create New Bank Account
+2. Display Account Details
+3. Deposit Money
+4. Withdraw Money
+5. Check Account Balance
+6. Exit
+
+Enter your choice:
+```
+
+## Example Transaction
+
+An example account transaction:
+
+| Transaction | Amount |
+|---|---:|
+| Opening Balance | ₹5,000 |
+| Deposit | ₹2,000 |
+| Withdrawal | ₹1,000 |
+| **Available Balance** | **₹6,000** |
+
+## Current Limitations
+
+- Account records are stored in memory using `ArrayList`.
+- Data is not retained after the application terminates.
+- The application does not currently use a database.
+- This is a console-based application, not a live banking service.
 
 ## Future Enhancements
-- Database integration for permanent employee storage.
-- Generate monthly salary slips.
-- Add tax calculations.
-- Implement employee login and authentication.
-- Export payroll reports.
 
-## Conclusion
-The Employee Payroll Management System demonstrates the practical implementation of Java Object-Oriented Programming concepts. It provides basic employee record management and automated salary calculations through a simple menu-driven interface.
+- Persistent storage using MySQL or another database.
+- User authentication and access control.
+- Transaction history and account statements.
+- Fund transfers between accounts.
+- Savings account interest calculation.
+- Graphical interface using Java Swing or JavaFX.
+- Improved data security and validation.
+
+## License
+
+This project is available for educational and personal learning purposes. Add a formal open-source license if you intend to permit reuse, modification, and redistribution.
+
+---
+
+**Built with Java and Object-Oriented Programming.**
